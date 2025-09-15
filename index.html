@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Palette Generator</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-box {
+            width: 80px;
+            height: 80px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .color-code {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        #palette {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .color-box {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Color Palette Generator</h1>
+    <div class="container" id="palette"></div>
+    <script>
+        const palette = document.getElementById('palette');
+        const numColors = 5; // Number of colors in the palette
+
+        function generateRandomColor() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function createColorBox(color) {
+            const colorBox = document.createElement('div');
+            colorBox.classList.add('color-box');
+            colorBox.style.backgroundColor = color;
+            const colorCode = document.createElement('p');
+            colorCode.classList.add('color-code');
+            colorCode.textContent = color;
+            colorBox.appendChild(colorCode);
+            palette.appendChild(colorBox);
+        }
+
+        for (let i = 0; i < numColors; i++) {
+            const color = generateRandomColor();
+            createColorBox(color);
+        }
+    </script>
+</body>
+</html>
